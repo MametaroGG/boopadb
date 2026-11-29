@@ -480,17 +480,18 @@ jobs:
               if sha256(target.read_bytes()) != want:
                   fail(f"manifest ledger sha256 mismatch: {rel}")
 
-          # Visibility spot checks (Gate C values for this candidate):
-          # the two must-hide items are in hidden_ids; the three
-          # items whose 404s were superseded by refreshed metadata
-          # are NOT hidden in this candidate.
+          # Visibility spot checks: the two must-hide items are in
+          # hidden_ids; the two items whose 404s were superseded by
+          # refreshed metadata are NOT hidden. (8720590 was dropped
+          # from the must-visible set on 2026-11-29: it left the
+          # visible catalog in candidate #1455.)
           lists = json.loads(Path("site/lists_full.json").read_text())
           hidden = {str(x) for x in
                     lists.get("visibility", {}).get("hidden_ids", [])}
           for item in ("1000657", "7924941"):
               if item not in hidden:
                   fail(f"must-hide item {item} is not in hidden_ids")
-          for item in ("8661298", "8720590", "8939746"):
+          for item in ("8661298", "8939746"):
               if item in hidden:
                   fail(f"item {item} is hidden but this candidate's "
                        "ledger treats it as visible")
