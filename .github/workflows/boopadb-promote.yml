@@ -149,7 +149,7 @@ env:
   # is only the Gate A suite identity: the suite file and its code
   # inventory, pinned by SHA256 (the inventory hash is the same pin
   # the tracker Daily workflow itself verifies).
-  CODE_INVENTORY_SHA256: "3d58256cd6ec3e98d6d0af48ca0a3bc7e1d214364c32899a381f6dfbf1772024"
+  CODE_INVENTORY_SHA256: "3097a1e878edfee718e8013afc066e99ad029ed15417bcaa0e7b6617c6b179fa"
   SUITE_SHA256: "2131828c8b60a4a7ddebf164906040395210a690b2d1df0c60c9e5ab18483ce8"
 
 jobs:
